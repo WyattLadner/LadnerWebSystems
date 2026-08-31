@@ -8,7 +8,7 @@ export function FreeAuditSection() {
           Not sure where to start?
         </h2>
         <p className="mt-4 text-base text-muted-foreground">
-          We&apos;ll audit your current online presence for free — no pitch, no pressure. You&apos;ll know exactly what&apos;s hurting you before you spend a dollar.
+          I&apos;ll review your current online presence for free—no pitch, no pressure. You&apos;ll leave knowing where leads may be slipping through the cracks.
         </p>
         <div className="mt-8 flex justify-center">
           <Button size="lg" asChild className="rounded-md font-heading font-bold">

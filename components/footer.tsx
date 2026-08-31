@@ -15,7 +15,7 @@ export function Footer() {
             className="h-12 w-auto"
           />
           <p className="text-[13px] text-muted-foreground">
-            Web systems for local businesses
+            Websites, lead capture, and automation for local businesses
           </p>
         </div>
 

@@ -15,9 +15,24 @@ const inter = Inter({
 })
 
 export const metadata: Metadata = {
-  title: 'Ladner Web Systems | Websites & Lead Capture Systems',
+  metadataBase: new URL('https://ladnerwebsystems.com'),
+  title: 'Ladner Web Systems | Websites, Lead Capture & Automation',
   description:
-    'Web systems that help local businesses capture more leads. We build websites, quote request systems, and appointment-request workflows.',
+    'Websites, lead-capture systems, and practical automations that help local businesses turn more inquiries into customers.',
+  openGraph: {
+    title: 'Websites that turn interest into customers.',
+    description: 'Ladner Web Systems builds websites, lead-capture systems, and practical automations for local businesses.',
+    url: '/',
+    siteName: 'Ladner Web Systems',
+    images: [{ url: '/og.png', width: 1200, height: 630, alt: 'Ladner Web Systems — Websites, Lead Capture, Automation' }],
+    type: 'website',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Websites that turn interest into customers.',
+    description: 'Websites, lead capture, and practical automation for local businesses.',
+    images: ['/og.png'],
+  },
   icons: {
     icon: '/Ladner_Systems_Logo_favicon_ready.png',
     shortcut: '/Ladner_Systems_Logo_favicon_ready.png',

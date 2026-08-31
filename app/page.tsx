@@ -4,7 +4,7 @@ import { ServicesSection } from "@/components/services-section"
 import { TrustSection } from "@/components/trust-section"
 import { ProcessSection } from "@/components/process-section"
 import { PortfolioSection } from "@/components/portfolio-section"
-import { TestimonialSection } from "@/components/testimonial-section"
+import { AboutSection } from "@/components/about-section"
 import { FreeAuditSection } from "@/components/free-audit-section"
 import { QuoteFormSection } from "@/components/quote-form-section"
 import { Footer } from "@/components/footer"
@@ -18,9 +18,9 @@ export default function HomePage() {
         <HeroSection />
         <ServicesSection />
         <TrustSection />
-        <ProcessSection />
         <PortfolioSection />
-        <TestimonialSection />
+        <ProcessSection />
+        <AboutSection />
         <FreeAuditSection />
         <QuoteFormSection />
       </main>

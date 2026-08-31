@@ -100,7 +100,7 @@ export function QuoteFormSection() {
           Ready to get more customers?
         </h2>
         <p className="mt-4 text-base text-muted-foreground">
-          Fill out the form and we&apos;ll be in touch within 24 hours.
+          Tell me a little about your business and what you want to improve. I&apos;ll be in touch within 24 hours.
         </p>
       </div>
 
@@ -109,7 +109,7 @@ export function QuoteFormSection() {
           <div className="py-12 text-center text-primary">
             <h3 className="mb-2 font-heading text-2xl font-bold">Thank you!</h3>
             <p className="text-muted-foreground">
-              We&apos;ve received your request and will be in touch shortly.
+              I&apos;ve received your request and will be in touch shortly.
             </p>
             <Button className="mt-6" onClick={() => setIsSuccess(false)}>
               Send another message
@@ -213,8 +213,8 @@ export function QuoteFormSection() {
                           <SelectItem value="Appointment request system">
                             Appointment request system
                           </SelectItem>
-                          <SelectItem value="Demo Request">
-                            Demo Request
+                          <SelectItem value="Automation and business systems">
+                            Automation &amp; business systems
                           </SelectItem>
                           <SelectItem value="Something else">
                             Something else

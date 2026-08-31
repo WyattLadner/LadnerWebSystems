@@ -4,17 +4,6 @@ import { useEffect, useRef, useState, type ReactNode } from "react"
 import { ChevronDown } from "lucide-react"
 import { Button } from "@/components/ui/button"
 
-const BUSINESS_TYPES = [
-  "plumbers",
-  "electricians",
-  "salons",
-  "restaurants",
-  "contractors",
-  "gyms",
-  "landscapers",
-  "cafes",
-]
-
 const LINE_1_WORDS = ["Your", "customers", "are", "searching."]
 const LINE_2_WORDS = ["Make", "sure", "they", "find", "you."]
 
@@ -63,12 +52,8 @@ export function HeroSection() {
   const [eyebrowVisible, setEyebrowVisible] = useState(false)
   const [dividerAnimate, setDividerAnimate] = useState(false)
   const [subheadlineVisible, setSubheadlineVisible] = useState(false)
-  const [tickerVisible, setTickerVisible] = useState(false)
   const [ctaVisible, setCtaVisible] = useState(false)
   const [chevronVisible, setChevronVisible] = useState(false)
-
-  const [wordIndex, setWordIndex] = useState(0)
-  const [tickerWordVisible, setTickerWordVisible] = useState(true)
   const [pastHero, setPastHero] = useState(false)
 
   // Final timing sequence
@@ -81,7 +66,6 @@ export function HeroSection() {
       setHeadlineReveal(true)
       setDividerAnimate(true)
       setSubheadlineVisible(true)
-      setTickerVisible(true)
       setCtaVisible(true)
       setChevronVisible(true)
       return
@@ -92,25 +76,11 @@ export function HeroSection() {
       setTimeout(() => setHeadlineReveal(true), 200),
       setTimeout(() => setDividerAnimate(true), 600),
       setTimeout(() => setSubheadlineVisible(true), 900),
-      setTimeout(() => setTickerVisible(true), 1100),
-      setTimeout(() => setCtaVisible(true), 1300),
-      setTimeout(() => setChevronVisible(true), 1600),
+      setTimeout(() => setCtaVisible(true), 1100),
+      setTimeout(() => setChevronVisible(true), 1400),
     ]
     return () => timers.forEach(clearTimeout)
   }, [])
-
-  // Business-type ticker word cycle
-  useEffect(() => {
-    if (reducedMotion) return
-    const interval = setInterval(() => {
-      setTickerWordVisible(false)
-      setTimeout(() => {
-        setWordIndex((i) => (i + 1) % BUSINESS_TYPES.length)
-        setTickerWordVisible(true)
-      }, 400)
-    }, 2500)
-    return () => clearInterval(interval)
-  }, [reducedMotion])
 
   // Scroll indicator fade + scroll-triggered headline split
   useEffect(() => {
@@ -246,7 +216,7 @@ export function HeroSection() {
         }}
       />
 
-      <div className="relative z-10 mx-auto max-w-3xl">
+      <div className="relative z-10 mx-auto max-w-4xl">
         <p
           className={`text-xs font-medium uppercase tracking-[0.12em] text-teal ${fadeClass(eyebrowVisible, reducedMotion)}`}
         >
@@ -273,23 +243,10 @@ export function HeroSection() {
         </h1>
 
         <p
-          className={`mx-auto mt-6 max-w-140 text-lg text-muted-foreground ${fadeClass(subheadlineVisible, reducedMotion)}`}
+          className={`mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground ${fadeClass(subheadlineVisible, reducedMotion)}`}
         >
-          We build websites and lead-capture systems for local businesses that are tired of losing customers to competitors with a better online presence.
+          I build websites, lead-capture systems, and automations for local businesses—so more inquiries turn into actual customers.
         </p>
-
-        <div
-          className={`my-4 flex w-full justify-center text-[clamp(1.1rem,2.2vw,1.6rem)] text-muted-foreground ${fadeClass(tickerVisible, reducedMotion)}`}
-        >
-          <span className="inline-flex items-center gap-[0.4rem]">
-            <span>For</span>
-            <span
-              className={`font-bold text-teal no-underline transition-opacity duration-400 ${tickerWordVisible ? "opacity-100" : "opacity-0"}`}
-            >
-              {BUSINESS_TYPES[wordIndex]}
-            </span>
-          </span>
-        </div>
 
         <div
           className={`mt-8 flex flex-col justify-center gap-3 sm:flex-row ${fadeClass(ctaVisible, reducedMotion)}`}
@@ -299,10 +256,10 @@ export function HeroSection() {
             asChild
             className="rounded-md font-heading text-[15px] font-bold"
           >
-            <a href="#process">See how it works</a>
+            <a href="#contact">Start a conversation</a>
           </Button>
           <Button size="lg" variant="outline" asChild className="rounded-md border-faint font-heading text-[15px] font-bold hover:border-teal-border hover:text-teal">
-            <a href="#work">View our work</a>
+            <a href="#work">View recent work</a>
           </Button>
         </div>
       </div>
