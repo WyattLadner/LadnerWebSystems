@@ -1,0 +1,64 @@
+/* Golden Ticket special edition — scoped to /redeem */
+
+.gt {
+  --gold: #c9ab5f;
+  --gold-deep: #b39448;
+  --ink: #15120b;
+  --ink-soft: #3a3220;
+}
+
+.gt .font-ticket {
+  font-family: var(--font-anton), "Arial Narrow", Impact, sans-serif;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+
+/* Subtle LWS dot grid, static */
+.gt .dot-grid {
+  background-image: radial-gradient(rgba(0, 180, 216, 0.14) 1px, transparent 1.2px);
+  background-size: 28px 28px;
+}
+
+/* Serrated left/right edges, matching the printed ticket */
+.gt .ticket-edge {
+  --t: 9px;
+  -webkit-mask:
+    linear-gradient(#000 0 0) center / calc(100% - 2 * var(--t)) 100% no-repeat,
+    conic-gradient(at 0 50%, #0000 45deg, #000 0 135deg, #0000 0) left / var(--t) calc(2 * var(--t)) repeat-y,
+    conic-gradient(at 100% 50%, #0000 225deg, #000 0 315deg, #0000 0) right / var(--t) calc(2 * var(--t)) repeat-y;
+  mask:
+    linear-gradient(#000 0 0) center / calc(100% - 2 * var(--t)) 100% no-repeat,
+    conic-gradient(at 0 50%, #0000 45deg, #000 0 135deg, #0000 0) left / var(--t) calc(2 * var(--t)) repeat-y,
+    conic-gradient(at 100% 50%, #0000 225deg, #000 0 315deg, #0000 0) right / var(--t) calc(2 * var(--t)) repeat-y;
+}
+
+/* Thin double rule from the ticket */
+.gt .ticket-rule {
+  border-top: 2px solid currentColor;
+}
+
+.gt .ticket-field {
+  width: 100%;
+  border: 1.5px solid var(--ink);
+  background: rgba(255, 255, 255, 0.18);
+  color: var(--ink);
+  padding: 0.7rem 0.8rem;
+  font-size: 16px; /* prevents iOS zoom on focus */
+  line-height: 1.4;
+  border-radius: 2px;
+}
+
+.gt .ticket-field::placeholder {
+  color: rgba(21, 18, 11, 0.55);
+}
+
+.gt .ticket-field:focus {
+  outline: 3px solid var(--ink);
+  outline-offset: 1px;
+}
+
+.gt .ticket-field[aria-invalid="true"] {
+  border-color: #7a1010;
+  border-width: 2px;
+}
